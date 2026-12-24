@@ -2,7 +2,7 @@
   "name": "Calm Chair Tai Chi \u2014 30-Day Mobility Reset",
   "short_name": "Chair Tai Chi",
   "description": "Gentle 15-move, joint-safe seated and chair-supported Tai Chi 30-day companion.",
-  "start_url": "./",
+  "start_url": "./ChairTaiChi.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

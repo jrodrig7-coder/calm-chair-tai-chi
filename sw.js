@@ -1,7 +1,7 @@
-const CACHE_NAME = "calm-chair-taichi-v1";
+const CACHE_NAME = "calm-chair-taichi-v2";
+const APP_URL = "./ChairTaiChi.html";
 const PRECACHE_URLS = [
-  "./",
-  "./index.html",
+  APP_URL,
   "./manifest.json",
   "./icon-180.png",
   "./icon-192.png",
@@ -29,18 +29,18 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // For HTML navigations, prefer fresh copy when online, fall back to cache offline.
+  // For HTML navigations, prefer fresh copy when online, fall back to cached app offline.
   if (event.request.mode === "navigate") {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
-          if (res && res.ok) {
+          if (res && res.ok && url.pathname.endsWith("/ChairTaiChi.html")) {
             const clone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", clone));
+            caches.open(CACHE_NAME).then((cache) => cache.put(APP_URL, clone));
           }
           return res;
         })
-        .catch(() => caches.match("./index.html"))
+        .catch(() => caches.match(APP_URL))
     );
     return;
   }
