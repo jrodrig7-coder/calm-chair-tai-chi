@@ -1,4 +1,4 @@
-const CACHE_NAME = "calm-chair-taichi-v3";
+const CACHE_NAME = "calm-chair-taichi-v4";
 const APP_URL = "./ChairTaiChi.html";
 const PRECACHE_URLS = [
   APP_URL,
